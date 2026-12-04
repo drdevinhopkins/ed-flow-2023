@@ -1,6 +1,8 @@
 name: Manual anomaly refresh
 
 on:
+  push:
+    branches: [ops/anomaly-recovery-2026-12-04]
   workflow_dispatch:
 
 permissions:
