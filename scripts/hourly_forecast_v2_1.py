@@ -345,7 +345,8 @@ def _upload_to_dropbox(path: Path) -> None:
     token_response.raise_for_status()
     access_token = token_response.json()["access_token"]
     dbx = dropbox.Dropbox(access_token)
-    upload(dbx, str(path), "", "", path.name, overwrite=True)
+    if upload(dbx, str(path), "", "", path.name, overwrite=True) is None:
+        raise RuntimeError(f"Failed to publish {path.name} to Dropbox")
 
 
 def main() -> None:
